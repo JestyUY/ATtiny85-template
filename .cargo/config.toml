@@ -1,0 +1,15 @@
+[build]
+target = "avr-attiny85.json"
+
+[unstable]
+build-std = ["core"]
+
+[target.'cfg(target_arch = "avr")']
+rustflags = [
+    "-C", "panic=abort",
+    "-C", "target-cpu=attiny85",
+    "-C", "linker=C:\\avr\\avr8-gnu-toolchain-win32_x86_64\\bin\\avr-gcc.exe"
+]
+
+[target.avr-attiny85]
+runner = "cmd /c flash.bat"
